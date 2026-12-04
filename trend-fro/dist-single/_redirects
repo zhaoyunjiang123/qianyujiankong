@@ -1,0 +1,8 @@
+# Cloudflare Pages 路由规则
+#
+# SPA 单页应用：所有未匹配静态资源的路径都交给 index.html，
+# 由 vue-router 处理。否则直接访问 /alerts、/hotlist 等子路由会 404。
+#
+# 注意：/api/* 与 /ws/* 由 Pages Functions 处理，优先级高于此处的规则。
+
+/*    /index.html   200

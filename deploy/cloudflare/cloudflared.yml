@@ -1,0 +1,31 @@
+# Cloudflare Tunnel 配置（cloudflared）
+#
+# 作用：把本机运行的后端（127.0.0.1:8000）通过 Cloudflare 网络暴露出去，
+#      供 Pages Functions 回源。只在本机跑，不对公网开放端口。
+#
+# 使用步骤：
+#   1. 登录并创建隧道
+#      cloudflared tunnel login
+#      cloudflared tunnel create gz-trendradar
+#   2. 把下面的 tunnel ID 和 credentials-file 换成实际值
+#      （创建后 cloudflared 会输出这两项）
+#   3. 在 Cloudflare 控制台 Zero Trust → Tunnels 里，
+#      把 Public Hostname 配成：
+#         api-internal.你的域名  →  http://localhost:8000
+#   4. 启动
+#      cloudflared --config deploy/cloudflare/cloudflared.yml tunnel run gz-trendradar
+
+tunnel: REPLACE_WITH_YOUR_TUNNEL_ID
+credentials-file: REPLACE_WITH_PATH_TO_xxx.json
+
+# 本机后端服务
+ingress:
+  # 后端 API 与 WebSocket 都走这一个 hostname
+  - hostname: api-internal.REPLACE_WITH_YOUR_DOMAIN
+    service: http://localhost:8000
+    originRequest:
+      # WebSocket 需要保持长连接，不要过早关闭
+      noTLSVerify: true
+
+  # 兜底规则：必须放在最后
+  - service: http_status:404

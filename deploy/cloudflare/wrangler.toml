@@ -1,0 +1,35 @@
+name = "gz-trendradar"
+compatibility_date = "2024-12-05"
+compatibility_flags = ["nodejs_compat"]
+
+# ────────────────────────────────────────────────────────────────
+# Cloudflare Pages 项目配置
+#
+# 部署前必须先构建前端：
+#   cd trend-fro && npm run build
+#
+# 说明：
+#   - pages_build_output_dir 相对本文件所在目录
+#   - Pages Functions 目录固定为项目根下的 functions/（已在本目录提供），
+#     没有 pages_functions_directory 这个配置项，写了会被 wrangler 拒绝
+#   - 构建命令在 Pages 项目设置里配置，或命令行用 --build-command
+# ────────────────────────────────────────────────────────────────
+pages_build_output_dir = "../../trend-fro/dist"
+
+[vars]
+# 后端源站地址 —— 必须是公网可访问的 HTTPS 地址
+#
+# 常见错误：写成 http://localhost:8000
+#   Pages Functions 运行在 Cloudflare 边缘节点，localhost 指的是边缘节点自己，
+#   必然返回 502 连接被拒绝。
+#
+# 两种正确形态：
+#   A. 本机后端 + cloudflared tunnel
+#        API_ORIGIN = "https://api-internal.你的域名"
+#        （即 Tunnel 里配置的 Public Hostname → http://localhost:8000）
+#   B. 后端部署在公网服务器
+#        API_ORIGIN = "https://api.你的域名"
+#
+# 生产环境建议用 secret 覆盖，不要把真实地址提交进版本库：
+#   wrangler pages secret put API_ORIGIN --project-name gz-trendradar
+API_ORIGIN = "https://api-internal.example.com"

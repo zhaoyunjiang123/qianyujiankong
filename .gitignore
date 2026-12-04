@@ -1,0 +1,115 @@
+# ========== Python ==========
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+.eggs/
+parts/
+bin/
+var/
+wheels/
+pip-wheel-metadata/
+*.whl
+
+# 虚拟环境
+venv/
+env/
+ENV/
+.venv/
+
+# 单元测试 / 覆盖率
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# 静态分析
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.ruff_cache/
+
+# Django / Flask / FastAPI 通用
+*.log
+*.pot
+*.pyc
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+output/
+detel/
+# ========== Node / Vue ==========
+node_modules/
+.npm
+.yarn
+.yarnrc.yml
+.pnpm-debug.log*
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 构建输出
+dist/
+dist-ssr/
+!trend-fro/dist/
+!trend-fro/dist/**
+*.local
+.vite
+
+# IDE
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS
+.DS_Store
+Thumbs.db
+
+# ========== 环境/密钥 ==========
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.crt
+*.secret
+# Cloudflare 隧道 Token（敏感凭据）
+.tunnel.token
+
+# 本地私密配置覆盖（API Key / webhook）
+config/config.local.yaml
+
+# 本机浏览器登录态（切勿上传）
+.browser_profile/
+browser_setup_done.txt
+
+# 工作区内部记录，不需要进代码仓库
+.workbuddy/
+
+# ========== Docker / K8s 本地缓存 ==========
+.docker/
+.k8s/
+
+# 本地隧道工具（仅 Windows 本地使用，不需要上传）
+tools/cloudflared.exe
